@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeshConnect - Decentralized Network Sharing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-network-wired"></i></span>
+                <span class="logo-text">MeshConnect</span>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#rewards">Rewards</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="connect-wallet-btn" class="btn btn-primary">
+                    <i class="fas fa-wallet"></i> Connect Wallet
+                </button>
+                <button id="login-btn" class="btn btn-secondary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button id="mobile-menu-btn" class="btn-icon mobile-only">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-network-wired"></i></span>
+                <span class="logo-text">MeshConnect</span>
+            </div>
+            <button id="mobile-menu-close" class="btn-icon">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="mobile-nav">
+            <ul class="mobile-nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#rewards">Rewards</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-actions">
+            <button id="mobile-connect-wallet" class="btn btn-primary btn-block">
+                <i class="fas fa-wallet"></i> Connect Wallet
+            </button>
+            <button id="mobile-login" class="btn btn-secondary btn-block">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Decentralized Network Sharing</h1>
+                <p class="hero-subtitle">Share your unused bandwidth and earn crypto rewards with our secure mesh network</p>
+                <div class="hero-actions">
+                    <button id="get-started-btn" class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket"></i> Get Started
+                    </button>
+                    <button id="learn-more-btn" class="btn btn-outline btn-lg">
+                        <i class="fas fa-info-circle"></i> Learn More
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="users-count">0</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="nodes-count">0</div>
+                        <div class="stat-label">Network Nodes</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="bandwidth-shared">0</div>
+                        <div class="stat-label">TB Shared</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="rewards-distributed">0</div>
+                        <div class="stat-label">MESH Distributed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="mesh-network-animation">
+                    <div class="node node-1"></div>
+                    <div class="node node-2"></div>
+                    <div class="node node-3"></div>
+                    <div class="node node-4"></div>
+                    <div class="node node-5"></div>
+                    <div class="connection connection-1-2"></div>
+                    <div class="connection connection-1-3"></div>
+                    <div class="connection connection-2-4"></div>
+                    <div class="connection connection-3-5"></div>
+                    <div class="connection connection-4-5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Hidden by default) -->
+    <section id="dashboard" class="dashboard hidden">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Your Dashboard</h2>
+                <div class="dashboard-actions">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y" alt="User Avatar">
+                        </div>
+                        <span id="user-address">0x0000...0000</span>
+                        <button id="copy-address" class="btn-icon" title="Copy Address">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <button id="disconnect-btn" class="btn btn-outline">
+                        <i class="fas fa-sign-out-alt"></i> Disconnect
+                    </button>
+                </div>
+            </div>
+            <div class="dashboard-grid">
+                <!-- Stats Card -->
+                <div class="dashboard-card stats-card">
+                    <h3><i class="fas fa-chart-line"></i> Your Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat-value" id="user-bandwidth">0 GB</div>
+                            <div class="stat-label">Data Shared</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="user-points">0</div>
+                            <div class="stat-label">Points Earned</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="user-earnings">$0.00</div>
+                            <div class="stat-label">Earnings Value</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="user-referrals">0</div>
+                            <div class="stat-label">Referrals</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bandwidth Card -->
+                <div class="dashboard-card bandwidth-card">
+                    <h3><i class="fas fa-wifi"></i> Bandwidth Monitor</h3>
+                    <div class="bandwidth-status">
+                        <div class="status-indicator">
+                            <div class="indicator-dot" id="status-dot"></div>
+                            <span class="indicator-text" id="status-text">Offline</span>
+                        </div>
+                        <div class="bandwidth-speed">
+                            <div id="current-speed">0 Mbps</div>
+                            <div class="speed-label">Current Speed</div>
+                        </div>
+                    </div>
+                    <div class="bandwidth-controls">
+                        <div class="slider-container">
+                            <div class="slider-label">
+                                <span>Bandwidth Allocation</span>
+                                <span id="bandwidth-value">0%</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="0" class="slider" id="bandwidth-slider">
+                        </div>
+                    </div>
+                    <div class="bandwidth-toggle">
+                        <span class="toggle-label">Enable Sharing</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="sharing-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Chart Card -->
+                <div class="dashboard-card chart-card">
+                    <h3><i class="fas fa-chart-bar"></i> Earnings History</h3>
+                    <div class="chart-container">
+                        <canvas id="earnings-chart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: rgba(75, 192, 192, 0.7);"></div>
+                            <span class="legend-label">Points Earned</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: rgba(54, 162, 235, 0.7);"></div>
+                            <span class="legend-label">Data Shared (GB)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wallet Card -->
+                <div class="dashboard-card wallet-card">
+                    <h3><i class="fas fa-wallet"></i> Wallet Details</h3>
+                    <div class="wallet-details">
+                        <div class="wallet-address">
+                            <span class="address-label">Address:</span>
+                            <span class="address-value" id="wallet-address">0x0000...0000</span>
+                            <button class="btn-icon" id="copy-wallet-address">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="wallet-balance">
+                            <div class="balance-item">
+                                <span class="balance-label">MESH Balance:</span>
+                                <span class="balance-value" id="mesh-balance">0 MESH</span>
+                            </div>
+                            <div class="balance-item">
+                                <span class="balance-label">ETH Balance:</span>
+                                <span class="balance-value" id="eth-balance">0 ETH</span>
+                            </div>
+                            <div class="balance-item">
+                                <span class="balance-label">USD Value:</span>
+                                <span class="balance-value" id="usd-value">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="claim-rewards-btn" class="btn btn-primary btn-block">
+                        <i class="fas fa-gift"></i> Claim Rewards
+                    </button>
+                </div>
+
+                <!-- Referral Card -->
+                <div class="dashboard-card referral-card">
+                    <h3><i class="fas fa-users"></i> Referral Program</h3>
+                    <p>Invite friends and earn 10% of their earnings!</p>
+                    <div class="referral-link">
+                        <input type="text" id="referral-link" value="https://meshconnect.io/ref/0x0000" readonly>
+                        <button id="copy-referral" class="copy-link">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="referral-stats">
+                        <div class="referral-stat">
+                            <div class="stat-value" id="total-referrals">0</div>
+                            <div class="stat-label">Total Referrals</div>
+                        </div>
+                        <div class="referral-stat">
+                            <div class="stat-value" id="referral-earnings">0 MESH</div>
+                            <div class="stat-label">Referral Earnings</div>
+                        </div>
+                    </div>
+                    <div class="referral-actions">
+                        <button id="share-twitter" class="btn-social">
+                            <i class="fab fa-twitter"></i> Share on Twitter
+                        </button>
+                        <button id="share-facebook" class="btn-social">
+                            <i class="fab fa-facebook"></i> Share on Facebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How MeshConnect Works</h2>
+                <p>Share your unused bandwidth and earn rewards in three simple steps</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Connect Your Wallet</h3>
+                    <p>Link your Ethereum wallet to securely manage your earnings and identity on the network.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Share Your Bandwidth</h3>
+                    <p>Allocate a portion of your unused internet bandwidth to the MeshConnect network.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Earn MESH Tokens</h3>
+                    <p>Get rewarded with MESH tokens based on your contribution to the network.</p>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data is encrypted and your privacy is protected at all times.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Performance Control</h3>
+                    <p>You decide how much bandwidth to share without affecting your internet experience.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Easy Withdrawals</h3>
+                    <p>Convert your MESH tokens to other cryptocurrencies or fiat money anytime.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Global Network</h3>
+                    <p>Join thousands of users worldwide creating a decentralized internet infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Section -->
+    <section id="rewards" class="rewards">
+        <div class="container">
+            <div class="section-header">
+                <h2>Rewards System</h2>
+                <p>Earn MESH tokens by contributing to our decentralized network</p>
+            </div>
+            <div class="rewards-grid">
+                <div class="reward-card">
+                    <div class="reward-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Bandwidth Sharing</h3>
+                    <p>Earn 10 MESH tokens per GB of bandwidth shared with the network.</p>
+                    <div class="reward-rate">
+                        <span class="rate-value">10 MESH</span>
+                        <span class="rate-label">per GB</span>
+                    </div>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Node Operation</h3>
+                    <p>Run a full node and earn additional rewards for supporting the network.</p>
+                    <div class="reward-rate">
+                        <span class="rate-value">500 MESH</span>
+                        <span class="rate-label">per month</span>
+                    </div>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Referral Program</h3>
+                    <p>Invite friends and earn 10% of their rewards as a bonus.</p>
+                    <div class="reward-rate">
+                        <span class="rate-value">10%</span>
+                        <span class="rate-label">commission</span>
+                    </div>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Network Tasks</h3>
+                    <p>Complete special tasks and challenges to earn bonus rewards.</p>
+                    <div class="reward-rate">
+                        <span class="rate-value">Varies</span>
+                        <span class="rate-label">per task</span>
+                    </div>
+                </div>
+            </div>
+            <div class="token-info">
+                <div class="token-icon">
+                    <i class="fas fa-coin"></i> MESH
+                </div>
+                <div class="token-details">
+                    <div class="token-detail">
+                        <span class="detail-label">Current Price:</span>
+                        <span class="detail-value" id="token-price">$0.05</span>
+                    </div>
+                    <div class="token-detail">
+                        <span class="detail-label">Market Cap:</span>
+                        <span class="detail-value" id="market-cap">$5M</span>
+                    </div>
+                    <div class="token-detail">
+                        <span class="detail-label">Total Supply:</span>
+                        <span class="detail-value">100,000,000 MESH</span>
+                    </div>
+                </div>
+                <button id="view-tokenomics" class="btn btn-secondary">
+                    <i class="fas fa-file-alt"></i> View Tokenomics
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about MeshConnect</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is MeshConnect?</h3>
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>MeshConnect is a decentralized network sharing platform that allows users to share their unused internet bandwidth and earn cryptocurrency rewards in return. By joining our network, you become part of a global mesh network that provides secure and private internet access.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do I earn MESH tokens?</h3>
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You earn MESH tokens by sharing your unused internet bandwidth with the network. The more bandwidth you share and the longer you stay connected, the more tokens you earn. You can also earn additional rewards through our referral program and by completing special network tasks.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Is MeshConnect secure?</h3>
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, MeshConnect uses advanced encryption and security protocols to ensure that your data and privacy are protected at all times. We do not store or access your personal information, and all network traffic is encrypted end-to-end.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Will sharing bandwidth affect my internet speed?</h3>
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>MeshConnect is designed to only use your unused bandwidth, so it should not significantly affect your internet experience. You can also control how much bandwidth you want to share and set limits to ensure your own usage is prioritized.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do I withdraw my earnings?</h3>
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can withdraw your MESH tokens to your connected Ethereum wallet at any time. From there, you can exchange them for other cryptocurrencies or fiat money through various exchanges that list the MESH token.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What devices can I use with MeshConnect?</h3>
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Currently, MeshConnect works on desktop computers (Windows, Mac, Linux) and Android devices. We are working on expanding support to iOS and other platforms in the future.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon"><i class="fas fa-network-wired"></i></span>
+                        <span class="logo-text">MeshConnect</span>
+                    </div>
+                    <p>Building a decentralized internet infrastructure through community participation.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-medium"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#rewards">Rewards</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#">Whitepaper</a></li>
+                        <li><a href="#">Tokenomics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for the latest updates and news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copyright">
+                    &copy; 2023 MeshConnect. All rights reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Wallet Connect Modal -->
+    <div id="wallet-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-wallet"></i> Connect Your Wallet</h2>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Choose your preferred wallet to connect to MeshConnect:</p>
+                <div class="wallet-options">
+                    <button class="wallet-option" data-wallet="metamask">
+                        <i class="fa-brands fa-ethereum"></i>
+                        <span>MetaMask</span>
+                    </button>
+                    <button class="wallet-option" data-wallet="walletconnect">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>WalletConnect</span>
+                    </button>
+                    <button class="wallet-option" data-wallet="coinbase">
+                        <i class="fa-solid fa-coins"></i>
+                        <span>Coinbase Wallet</span>
+                    </button>
+                    <button class="wallet-option" data-wallet="trustwallet">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Trust Wallet</span>
+                    </button>
+                </div>
+                <div class="wallet-note">
+                    <p><i class="fas fa-info-circle"></i> By connecting your wallet, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Login to MeshConnect</h2>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <button class="tab active" data-tab="email">Email</button>
+                    <button class="tab" data-tab="wallet">Wallet</button>
+                </div>
+                <div class="tab-content active" id="email-tab">
+                    <form id="email-login-form">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group" id="password-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+                        <div class="form-group hidden" id="otp-group">
+                            <label for="otp">One-Time Password</label>
+                            <input type="text" id="otp" placeholder="Enter the OTP sent to your email" maxlength="6">
+                            <div class="otp-timer">Resend OTP in <span id="otp-countdown">60</span>s</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" id="email-login-btn">Login</button>
+                        <button type="button" class="btn btn-outline btn-block hidden" id="verify-otp-btn">Verify OTP</button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>Don't have an account?</span>
+                    </div>
+                    <button class="btn btn-secondary btn-block" id="signup-btn">Sign Up</button>
+                </div>
+                <div class="tab-content" id="wallet-tab">
+                    <p>Connect your wallet to login:</p>
+                    <div class="wallet-options">
+                        <button class="wallet-option" data-wallet="metamask">
+                            <i class="fa-brands fa-ethereum"></i>
+                            <span>MetaMask</span>
+                        </button>
+                        <button class="wallet-option" data-wallet="walletconnect">
+                            <i class="fa-solid fa-wallet"></i>
+                            <span>WalletConnect</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Claim Rewards Modal -->
+    <div id="claim-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-gift"></i> Claim Your Rewards</h2>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="rewards-summary">
+                    <div class="reward-item">
+                        <span class="reward-label">Available Points:</span>
+                        <span class="reward-value" id="available-points">0</span>
+                    </div>
+                    <div class="reward-item">
+                        <span class="reward-label">MESH Equivalent:</span>
+                        <span class="reward-value" id="mesh-equivalent">0 MESH</span>
+                    </div>
+                    <div class="reward-item">
+                        <span class="reward-label">USD Value:</span>
+                        <span class="reward-value" id="usd-equivalent">$0.00</span>
+                    </div>
+                </div>
+                <form id="claim-form">
+                    <div class="form-group">
+                        <label for="claim-amount">Amount to Claim (Points)</label>
+                        <input type="number" id="claim-amount" min="1000" step="100" placeholder="Minimum 1000 points">
+                        <div class="range-slider">
+                            <input type="range" id="claim-slider" min="0" max="100" value="0">
+                            <div class="slider-labels">
+                                <span>Min</span>
+                                <span>Max</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="claim-to">Claim To</label>
+                        <select id="claim-to">
+                            <option value="wallet">Connected Wallet</option>
+                            <option value="exchange">Exchange Address</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="exchange-address-group">
+                        <label for="exchange-address">Exchange Address</label>
+                        <input type="text" id="exchange-address" placeholder="Enter exchange wallet address">
+                    </div>
+                    <div class="claim-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">You will receive:</span>
+                            <span class="summary-value" id="claim-mesh-amount">0 MESH</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Network Fee:</span>
+                            <span class="summary-value" id="network-fee">0.001 ETH</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="confirm-claim-btn">Confirm Claim</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tokenomics Modal -->
+    <div id="tokenomics-modal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fas fa-coin"></i> MESH Token Economics</h2>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tokenomics-grid">
+                    <div class="tokenomics-chart">
+                        <canvas id="tokenomics-chart"></canvas>
+                    </div>
+                    <div class="tokenomics-info">
+                        <div class="token-allocation">
+                            <h3>Token Allocation</h3>
+                            <ul class="allocation-list">
+                                <li>
+                                    <span class="allocation-color" style="background-color: #4361ee;"></span>
+                                    <span class="allocation-name">Community Rewards (40%)</span>
+                                    <span class="allocation-value">40,000,000 MESH</span>
+                                </li>
+                                <li>
+                                    <span class="allocation-color" style="background-color: #3a0ca3;"></span>
+                                    <span class="allocation-name">Team & Advisors (15%)</span>
+                                    <span class="allocation-value">15,000,000 MESH</span>
+                                </li>
+                                <li>
+                                    <span class="allocation-color" style="background-color: #4cc9f0;"></span>
+                                    <span class="allocation-name">Development Fund (20%)</span>
+                                    <span class="allocation-value">20,000,000 MESH</span>
+                                </li>
+                                <li>
+                                    <span class="allocation-color" style="background-color: #f72585;"></span>
+                                    <span class="allocation-name">Marketing (10%)</span>
+                                    <span class="allocation-value">10,000,000 MESH</span>
+                                </li>
+                                <li>
+                                    <span class="allocation-color" style="background-color: #7209b7;"></span>
+                                    <span class="allocation-name">Liquidity (10%)</span>
+                                    <span class="allocation-value">10,000,000 MESH</span>
+                                </li>
+                                <li>
+                                    <span class="allocation-color" style="background-color: #560bad;"></span>
+                                    <span class="allocation-name">Reserve (5%)</span>
+                                    <span class="allocation-value">5,000,000 MESH</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="token-details">
+                            <h3>Token Details</h3>
+                            <div class="token-detail-item">
+                                <span class="detail-label">Token Name:</span>
+                                <span class="detail-value">MeshConnect Token</span>
+                            </div>
+                            <div class="token-detail-item">
+                                <span class="detail-label">Token Symbol:</span>
+                                <span class="detail-value">MESH</span>
+                            </div>
+                            <div class="token-detail-item">
+                                <span class="detail-label">Total Supply:</span>
+                                <span class="detail-value">100,000,000 MESH</span>
+                            </div>
+                            <div class="token-detail-item">
+                                <span class="detail-label">Blockchain:</span>
+                                <span class="detail-value">Ethereum (ERC-20)</span>
+                            </div>
+                            <div class="token-detail-item">
+                                <span class="detail-label">Initial Price:</span>
+                                <span class="detail-value">$0.05 USD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tokenomics-roadmap">
+                    <h3>Token Release Schedule</h3>
+                    <div class="roadmap">
+                        <div class="roadmap-item">
+                            <div class="roadmap-date">Q1 2023</div>
+                            <div class="roadmap-content">
+                                <h4>Initial Token Generation Event</h4>
+                                <p>20% of total supply released for early adopters and community rewards.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-date">Q2 2023</div>
+                            <div class="roadmap-content">
+                                <h4>Exchange Listings</h4>
+                                <p>MESH token listed on decentralized exchanges with liquidity pools established.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-date">Q3 2023</div>
+                            <div class="roadmap-content">
+                                <h4>Team & Advisor Tokens</h4>
+                                <p>First vesting period unlocked (25% of team allocation).</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-date">Q4 2023</div>
+                            <div class="roadmap-content">
+                                <h4>Major CEX Listing</h4>
+                                <p>MESH token listed on major centralized exchanges.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loading-text">Processing...</div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="wallet.js"></script>
+    <script src="chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
